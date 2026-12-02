@@ -8,3 +8,4 @@ Run `kubedeck build --out-dir public` to compile static assets.
 
 - `--out-dir <path>` Output directory for compiled assets
 - `--port <number>` Local preview port (default `3000`)
+- `--verbose` Enable verbose request logging
