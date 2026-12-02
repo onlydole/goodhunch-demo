@@ -1,0 +1,19 @@
+name: docs-drift jev
+on:
+  workflow_run:
+    workflows: [docs-drift]
+    types: [completed]
+permissions: {}
+jobs:
+  jev:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    permissions:
+      actions: read
+      checks: write
+      contents: read
+      pull-requests: read
+    uses: onlydole/jev-oss/.github/workflows/reusable-docs-drift-jev.yml@05503592d802db8033a42dde23d60423b73b1e80
+    with:
+      workflow_run_id: ${{ github.event.workflow_run.id }}
+      head_sha: ${{ github.event.workflow_run.head_sha }}
+      environment: docs-drift-jev

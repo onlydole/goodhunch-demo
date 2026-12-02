@@ -1,0 +1,8 @@
+{
+  "name": "kubedeck-demo",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "kubedeck": "./src/cli.ts"
+  }
+}

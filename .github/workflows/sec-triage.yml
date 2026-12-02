@@ -1,0 +1,16 @@
+name: sec-triage
+on:
+  issues:
+    types: [opened, labeled]
+permissions: {}
+jobs:
+  triage:
+    if: >-
+      (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'security-report')) ||
+      (github.event.action == 'labeled' && github.event.label.name == 'security-report')
+    permissions:
+      contents: read
+      issues: write
+    uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@05503592d802db8033a42dde23d60423b73b1e80
+    with:
+      environment: sec-triage
