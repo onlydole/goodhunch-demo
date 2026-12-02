@@ -1,3 +1,3 @@
 export function SettingsPanel() {
-  return `<button class="btn-primary">Save settings</button>`;
+  return `<button class="btn-primary">Apply &amp; Reload</button>`;
 }
