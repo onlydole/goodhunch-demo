@@ -11,6 +11,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@05503592d802db8033a42dde23d60423b73b1e80
-    with:
-      environment: sec-triage
+    uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@88b1a0c00d0ab5dae538375903d841452b8a8d1d
+    secrets:
+      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
