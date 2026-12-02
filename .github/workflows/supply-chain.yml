@@ -13,6 +13,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: onlydole/jev-oss/.github/workflows/reusable-supply-chain.yml@88b1a0c00d0ab5dae538375903d841452b8a8d1d
+    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@fcf34a342a3918c0f425df6875466f3b6b345e15
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
