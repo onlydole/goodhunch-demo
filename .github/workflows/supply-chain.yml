@@ -13,7 +13,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@982e9f0bc080c94f6c51eb606b1b3960e3eec74c # v1.0.0
+    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
     with:
       bot_logins: ${{ startsWith(github.event.pull_request.head.ref, 'deps/') && 'onlydole' || 'dependabot[bot],renovate[bot]' }}
       sticky_comment: true
