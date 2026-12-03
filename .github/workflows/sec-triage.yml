@@ -2,15 +2,24 @@ name: sec-triage
 on:
   issues:
     types: [opened, labeled]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Issue number to triage
+        required: false
+        type: string
 permissions: {}
 jobs:
   triage:
     if: >-
+      github.event_name == 'workflow_dispatch' ||
       (github.event.action == 'opened' && contains(github.event.issue.labels.*.name, 'security-report')) ||
       (github.event.action == 'labeled' && github.event.label.name == 'security-report')
     permissions:
       contents: read
       issues: write
-    uses: onlydole/jev-oss/.github/workflows/reusable-sec-triage.yml@88b1a0c00d0ab5dae538375903d841452b8a8d1d
+    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@982e9f0bc080c94f6c51eb606b1b3960e3eec74c # v1.0.0
+    with:
+      issue_number: ${{ inputs.issue_number || '' }}
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}

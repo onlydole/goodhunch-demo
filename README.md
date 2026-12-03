@@ -1,6 +1,6 @@
 # kubedeck-demo
 
-Live sandbox repository demonstrating [`onlydole/jev-oss`](https://github.com/onlydole/jev-oss) reusable GitHub Actions in real pull requests and security report issues.
+Live sandbox repository demonstrating [`onlydole/goodhunch`](https://github.com/onlydole/goodhunch) reusable GitHub Actions in real pull requests and security report issues.
 
 ## CLI options
 
