@@ -1,3 +1,10 @@
+const t = (label: string) => label;
+
 export function SettingsPanel() {
-  return `<button class="btn-primary">Apply &amp; Reload</button>`;
+  return (
+    <section className="panel">
+      <button className="btn-secondary">{t("Reset defaults")}</button>
+      <button className="btn-primary">{t("Save settings")}</button>
+    </section>
+  );
 }

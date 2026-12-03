@@ -1,8 +1,17 @@
+import { parseArgs } from "node:util";
+
+export const USAGE = "kubedeck build [--out-dir <dir>] [--port <number>]";
+
 export function parseCli(argv: string[]) {
-  const opts = { output: "public", port: 3000 };
-  for (let i = 0; i < argv.length; i++) {
-    if (argv[i] === "--output") opts.output = argv[++i] ?? "public";
-    if (argv[i] === "--port") opts.port = Number(argv[++i] ?? 3000);
-  }
-  return opts;
+  const { values } = parseArgs({
+    args: argv,
+    options: {
+      "out-dir": { type: "string", default: "public" },
+      port: { type: "string", default: "3000" },
+    },
+  });
+  return {
+    outDir: values["out-dir"] ?? "public",
+    port: Number(values.port ?? "3000"),
+  };
 }
