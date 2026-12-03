@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@982e9f0bc080c94f6c51eb606b1b3960e3eec74c # v1.0.0
+    uses: onlydole/goodhunch/.github/workflows/reusable-sec-triage.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
     with:
       issue_number: ${{ inputs.issue_number || '' }}
     secrets:
