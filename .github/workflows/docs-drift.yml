@@ -13,4 +13,17 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/goodhunch/actions/docs-drift-deterministic@fcf34a342a3918c0f425df6875466f3b6b345e15
+      - uses: onlydole/goodhunch@982e9f0bc080c94f6c51eb606b1b3960e3eec74c # v1.0.0
+      - name: Stage fresh UI captures when present
+        run: |
+          if [ -d fresh ]; then
+            mkdir -p "$RUNNER_TEMP/docs-drift-input/captures"
+            cp -R fresh/. "$RUNNER_TEMP/docs-drift-input/captures/"
+          fi
+      - name: Upload Jev input
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: docs-drift-input
+          path: ${{ runner.temp }}/docs-drift-input
+          if-no-files-found: ignore
+          retention-days: 1

@@ -10,11 +10,12 @@ jobs:
     permissions:
       actions: read
       checks: write
-      contents: read
-      pull-requests: read
-    uses: onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@fcf34a342a3918c0f425df6875466f3b6b345e15
+      contents: write
+      pull-requests: write
+    uses: onlydole/goodhunch/.github/workflows/reusable-docs-drift-jev.yml@982e9f0bc080c94f6c51eb606b1b3960e3eec74c # v1.0.0
     with:
       workflow_run_id: ${{ github.event.workflow_run.id }}
       head_sha: ${{ github.event.workflow_run.head_sha }}
+      sticky_comment: true
     secrets:
       TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
