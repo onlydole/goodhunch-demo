@@ -1,29 +1,29 @@
-name: docs-drift
+name: GoodHunch v1.1 sec-triage demo
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
 permissions:
   contents: read
 jobs:
-  docs-drift:
-    if: github.event.pull_request.draft == false
+  triage:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/goodhunch@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
-      - name: Stage fresh UI captures when present
-        run: |
-          if [ -d fresh ]; then
-            mkdir -p "$RUNNER_TEMP/docs-drift-input/captures"
-            cp -R fresh/. "$RUNNER_TEMP/docs-drift-input/captures/"
-          fi
-      - name: Upload Jev input
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - id: triage
+        uses: onlydole/goodhunch/actions/sec-triage@18dff566837bb5d77826d2def9c86e5f3a93b423
         with:
-          name: docs-drift-input
-          path: ${{ runner.temp }}/docs-drift-input
-          if-no-files-found: ignore
-          retention-days: 1
+          report-path: demo-security-report.md
+          typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
+          step-summary: private
+      - name: Verify runner outputs exist without exposing summary
+        env:
+          LANE: ${{ steps.triage.outputs.lane }}
+          REPORT_PATH: ${{ steps.triage.outputs.report_path }}
+          SUMMARY_PATH: ${{ steps.triage.outputs.summary_path }}
+        run: |
+          echo "lane=$LANE"
+          test -s "$REPORT_PATH"
+          test -s "$SUMMARY_PATH"
+          echo "Verified triage.json and summary.md stayed on the runner."
