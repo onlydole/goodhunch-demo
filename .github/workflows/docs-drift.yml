@@ -1,29 +1,24 @@
-name: docs-drift
+name: GoodHunch v1.1 docs-drift demo
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
+  checks: write
+  statuses: write
+  pull-requests: write
 jobs:
   docs-drift:
-    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/goodhunch@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
-      - name: Stage fresh UI captures when present
-        run: |
-          if [ -d fresh ]; then
-            mkdir -p "$RUNNER_TEMP/docs-drift-input/captures"
-            cp -R fresh/. "$RUNNER_TEMP/docs-drift-input/captures/"
-          fi
-      - name: Upload Jev input
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: onlydole/goodhunch@18dff566837bb5d77826d2def9c86e5f3a93b423
         with:
-          name: docs-drift-input
-          path: ${{ runner.temp }}/docs-drift-input
-          if-no-files-found: ignore
-          retention-days: 1
+          typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
+          commit-status: auto
+          check-run: auto
+          inline-comments: true
+          sticky-comment: true
