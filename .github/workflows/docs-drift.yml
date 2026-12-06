@@ -1,29 +1,9 @@
 name: docs-drift
-on:
-  pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  docs-drift:
-    if: github.event.pull_request.draft == false
+  noop:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: onlydole/goodhunch@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
-      - name: Stage fresh UI captures when present
-        run: |
-          if [ -d fresh ]; then
-            mkdir -p "$RUNNER_TEMP/docs-drift-input/captures"
-            cp -R fresh/. "$RUNNER_TEMP/docs-drift-input/captures/"
-          fi
-      - name: Upload Jev input
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: docs-drift-input
-          path: ${{ runner.temp }}/docs-drift-input
-          if-no-files-found: ignore
-          retention-days: 1
+      - run: echo "replaced by goodhunch-v11-docs-drift.yml on this demo branch"
