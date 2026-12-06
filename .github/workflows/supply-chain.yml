@@ -1,21 +1,30 @@
-name: supply-chain
+name: GoodHunch v1.1 supply-chain demo
 on:
   pull_request:
     types: [opened, synchronize, reopened]
   pull_request_review:
     types: [submitted, dismissed]
-permissions: {}
+permissions:
+  contents: read
+  checks: write
+  statuses: write
+  pull-requests: write
 concurrency:
-  group: supply-chain-${{ github.event.pull_request.number }}
+  group: supply-chain-demo-${{ github.event.pull_request.number }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   gate:
-    permissions:
-      contents: read
-      pull-requests: write
-    uses: onlydole/goodhunch/.github/workflows/reusable-supply-chain.yml@fad8ac061d2bcc0efd3f7d3f277e195798b08ac1 # v1.0.0
-    with:
-      bot_logins: ${{ startsWith(github.event.pull_request.head.ref, 'deps/') && 'onlydole' || 'dependabot[bot],renovate[bot]' }}
-      sticky_comment: true
-    secrets:
-      TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: onlydole/goodhunch/actions/supply-chain@38ca1918269185c73ed74e29cbb182bb55d9487f
+        with:
+          bot-logins: onlydole
+          typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
+          commit-status: auto
+          check-run: auto
+          inline-comments: true
+          sticky-comment: true
