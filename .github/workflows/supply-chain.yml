@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: onlydole/goodhunch/actions/supply-chain@18dff566837bb5d77826d2def9c86e5f3a93b423
+      - uses: onlydole/goodhunch/actions/supply-chain@38ca1918269185c73ed74e29cbb182bb55d9487f
         with:
           bot-logins: onlydole
           typesafe-api-key: ${{ secrets.TYPESAFE_API_KEY }}
