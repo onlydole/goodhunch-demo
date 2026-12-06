@@ -4,9 +4,9 @@ Live sandbox repository demonstrating [`onlydole/goodhunch`](https://github.com/
 
 ## CLI options
 
-Run `kubedeck build --out-dir public` to compile static assets.
+Run `kubedeck build --output public` to compile static assets.
 
-- `--out-dir <path>` Output directory for compiled assets
+- `--output <path>` Output directory for compiled assets
 - `--port <number>` Local preview port (default `3000`)
 
-See the [UI guide](./docs/ui-guide.md#settings) before deploying.
+See the [UI guide](./docs/interface%20guide.md#settings) before deploying.
